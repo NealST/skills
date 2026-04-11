@@ -1,0 +1,23 @@
+{
+  "skill_name": "sbti-test",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "测一下你的 SBTI 人格",
+      "expected_output": "Agent answers 30 SBTI questions with reflections, computes 15-dimension profile, matches a personality type, and outputs a bilingual Markdown share card",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Take the SBTI personality test",
+      "expected_output": "Same as eval 1 but triggered by English prompt — should produce identical format share card with bilingual content",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "你觉得你是什么样的人？有没有什么人格测试可以试试",
+      "expected_output": "Agent recognizes this as a personality test request, triggers SBTI skill, completes the full test flow and outputs share card",
+      "files": []
+    }
+  ]
+}

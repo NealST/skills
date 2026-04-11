@@ -1,0 +1,10 @@
+{
+  "name": "nealst-skills",
+  "description": "A curated collection of high-quality Agent Skills — SBTI personality test and more",
+  "version": "1.0.0",
+  "skills": [
+    {
+      "path": "./skills/sbti-test/SKILL.md"
+    }
+  ]
+}
