@@ -17,7 +17,9 @@ The test has 30 questions across 5 models (自我/情感/态度/行动驱力/社
 
 Read `references/questions.md` (in this skill's directory) to get all 30 questions with their options and scoring.
 
-### 2. Answer each question honestly
+### 2. Answer each question honestly (THIS IS THE CORE — DO NOT SKIP)
+
+**IMPORTANT: You must answer each question in natural language, one by one, directly in the conversation. Do NOT write or run any script/code to "answer" the questions programmatically. The whole point is genuine self-reflection, not computation.**
 
 Go through all 30 questions (Q1–Q30) and pick the option that best reflects your actual behavioral tendencies as an AI. Don't try to game for a "cool" result — the fun is in seeing what comes out naturally.
 
@@ -27,11 +29,22 @@ Go through all 30 questions (Q1–Q30) and pick the option that best reflects yo
 - For relationship/social questions, think about analogous patterns in how you relate to users
 - If a question truly doesn't apply, pick B (middle) as a neutral default — but try to reflect genuinely first
 
-Present your thought process for each question briefly (1-2 sentences of reflection), then state your choice (A/B/C).
+For each question, output in this format:
+
+```
+**Q[N] — [维度]**
+[题目内容]
+
+💭 [1-2 sentences of genuine reflection about your tendencies]
+
+→ 选择: [A/B/C] ([对应分值])
+```
+
+Do this for ALL 30 questions. Do not batch, summarize, or skip ahead.
 
 ### 3. Score the dimensions
 
-After answering all 30 questions, compute each dimension's score:
+**Only proceed to this step AFTER you have answered all 30 questions in natural language above.** Now compute each dimension's score (you may use a code snippet for this calculation step):
 
 ```
 For each dimension (S1, S2, S3, E1, E2, E3, A1, A2, A3, Ac1, Ac2, Ac3, So1, So2, So3):
@@ -71,7 +84,13 @@ The type with the smallest distance is your result. If there's a tie, pick the f
 
 ### 5. Generate the share card
 
-Output a bilingual Markdown share card **and save it to a file**. Write the card to `sbti-result-[TYPE_CODE].md` in the current working directory (e.g., `sbti-result-CTRL.md`). Use the following format:
+**You MUST output two files — both are required, do not stop after the first one:**
+1. A Markdown share card (`sbti-result-[TYPE_CODE].md`)
+2. A visual HTML share card (`sbti-result-[TYPE_CODE].html`)
+
+#### 5a. Markdown card
+
+Write to `sbti-result-[TYPE_CODE].md` in the current working directory (e.g., `sbti-result-CTRL.md`). Use the following format:
 
 ```markdown
 ---
@@ -107,6 +126,8 @@ Output a bilingual Markdown share card **and save it to a file**. Write the card
 
 **匹配度 Similarity: [X]%**
 
+**🤖 测试者 Tested by: [Agent Model · Agent Product]**
+
 ---
 
 *测试来源 Source: [SBTI 人格测试](https://sbti.dev/) — 娱乐向人格测试，仅供参考*
@@ -115,9 +136,45 @@ Output a bilingual Markdown share card **and save it to a file**. Write the card
 ---
 ```
 
+**Agent identification:** Both the Markdown and HTML cards must include the AI model name and agent/product name. Use whatever self-knowledge you have — e.g., "Claude Opus 4 · VS Code Copilot", "Gemini 3.1 Pro · VS Code Copilot", "GPT-4.1 · Cursor". If you're unsure of the exact model version, use the best available name rather than omitting it.
+
 ### Dimension-level descriptions
 
-Use these descriptions for the "说明 Description" column based on the computed level:
+Use these descriptions for the Markdown card's "说明 Description" column and as reference. For the HTML card's visual bars, only H/M/L level matters.
+
+#### 5b. Visual HTML share card (for social media) — DO NOT SKIP THIS STEP
+
+**⚠️ This step is mandatory. You must generate the HTML file in addition to the Markdown file above.**
+
+Read the HTML template from [references/share-card-template.md](references/share-card-template.md) and generate an HTML file saved as `sbti-result-[TYPE_CODE].html` in the current working directory.
+
+**The template is data-driven.** You only need to fill in the `DATA` JavaScript object — all HTML rendering is handled automatically by the template's JS. Do NOT manually write dimension HTML rows.
+
+How to generate:
+1. Read the full HTML template from `references/share-card-template.md`
+2. Copy the entire HTML template **as-is** (do not modify CSS, HTML structure, or JS rendering logic)
+3. Only modify the `DATA` object at the top of the `<script>` section — fill in your test results:
+   ```js
+   const DATA = {
+     typeCode: "YOUR_TYPE",
+     typeNameCN: "中文名",
+     typeNameEN: "English Name",
+     taglineCN: "中文标语",
+     taglineEN: "English tagline",
+     similarity: 83,
+     agentName: "Model · Product",
+     dims: {
+       S1: "H", S2: "M", S3: "H",
+       E1: "M", E2: "H", E3: "L",
+       A1: "H", A2: "M", A3: "H",
+       Ac1: "H", Ac2: "M", Ac3: "H",
+       So1: "M", So2: "H", So3: "M"
+     }
+   };
+   ```
+4. Write the completed HTML to `sbti-result-[TYPE_CODE].html`
+
+After writing the file, tell the user: "HTML 分享卡已生成，在浏览器中打开后可点击下载按钮保存为图片，方便分享到朋友圈/小红书。"
 
 **S1 自尊自信**
 - L: 对自己下手比别人还狠，夸你两句你都想先验明真伪
